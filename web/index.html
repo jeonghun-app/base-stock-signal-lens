@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A saved, read-only view of tokenized stock NAV reference data on Base.">
+  <title>Base Stock Signal Lens · Saved observation</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to observation</a>
+<header class="mast"><div class="shell mast-inner"><div class="brand"><span class="mark" aria-hidden="true"></span>Base Stock Signal Lens</div><div class="mast-note">Research concept / saved snapshot</div></div></header>
+<main id="main" class="shell">
+  <div class="hero">
+    <div><p class="eyebrow">Reference data, with context</p><h1>See the signal.<br>Read the timestamp.</h1><p class="intro">A focused view of the NVDAc tokenized stock NAV reference on Base, pairing the public API value with the mapped onchain feed. Every number below belongs to one saved observation.</p></div>
+    <aside class="hero-aside"><strong>What this lens is for</strong><p>Check the value, its source, and its age together. A NAV reference is not a bid, ask, execution price, or trading recommendation.</p></aside>
+  </div>
+  <div class="notice " role="note">This is a saved observation. Values and lag are fixed at the capture time; the page does not refresh or indicate current market status.</div>
+  <div class="grid">
+    <section class="panel" aria-labelledby="observation-title">
+      <p class="panel-kicker">01 / Onchain NAV reference</p><h2 id="observation-title">NVDAc at capture</h2>
+      <div class="main-value">144.21433728 <small>USD reference</small></div>
+      <p class="subtle">Chainlink total-return NAV reference from the mapped feed; not an executable market price.</p>
+      <div class="measure"><dl class="facts">
+        <dt>Observed at</dt><dd>2026-12-04T09:20:20.186208+00:00</dd>
+        <dt>Feed updated at</dt><dd>2026-12-04T09:00:50+00:00</dd>
+        <dt>Lag at capture</dt><dd>19m 30s (1,170 seconds)</dd>
+        <dt>Observation label</dt><dd><span class="status plain">Feed age ≤ 24 hours at capture</span></dd>
+      </dl></div>
+    </section>
+    <section class="panel" aria-labelledby="context-title">
+      <p class="panel-kicker">02 / Capture context</p><h2 id="context-title">Know what was read</h2>
+      <dl class="facts">
+        <dt>Network</dt><dd>8453 / 0x2105 — verified in capture</dd>
+        <dt>Token contract</dt><dd class="code">0xb20000000000000000000078ee7ce2fE4908108C</dd>
+        <dt>Mapped NAV feed</dt><dd class="code">0x04689a41629776563E6822F76f2e57D148d28513</dd>
+        <dt>Base block number</dt><dd>65928220</dd>
+        <dt>Base block hash</dt><dd class="code">0xc28fab604f7f6fa24eb762c58497b3946a168a5c1612e8f7f515347e874e0063</dd>
+        <dt>Feed round ID</dt><dd class="code">36893488147419105415</dd>
+        <dt>Feed decimals</dt><dd>8</dd>
+      </dl>
+      <p class="subtle measure">The official token list supplies the token record; the official NAV feed map supplies the feed address. The Base RPC returned the chain ID and feed call results.</p>
+    </section>
+  </div>
+  <section class="section" aria-labelledby="compare-title">
+    <div class="section-head"><div><p class="eyebrow">Two sources / one capture</p><h2 id="compare-title">Compare the recorded references</h2></div><p>These values may differ in update time. Neither is a trading quote. An empty value means the observation did not supply it.</p></div>
+    <div class="compare">
+      <article class="panel"><p class="source-name">Coinbase public API</p><div class="source-value">144.21433728</div><dl class="facts"><dt>API update timestamp</dt><dd>2026-12-04T09:00:50Z</dd></dl><footer>Source: <a href="https://api.coinbase.com/v1/tokenized-stocks?page_size=500">tokenized stock list</a></footer></article>
+      <article class="panel"><p class="source-name">Base onchain feed</p><div class="source-value">144.21433728</div><dl class="facts"><dt>Feed update timestamp</dt><dd>2026-12-04T09:00:50+00:00</dd></dl><footer>Source: <a href="https://mainnet.base.org">Base public RPC</a> / mapped Chainlink feed</footer></article>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="path-title">
+    <div class="section-head"><div><p class="eyebrow">Evidence path</p><h2 id="path-title">From record to reference</h2></div></div>
+    <div class="provenance">
+      <div class="step"><span class="step-num">STEP 01</span><strong>Identify the token</strong><p>Match the captured NVDAc contract against the Coinbase tokenized stock list.</p></div>
+      <div class="step"><span class="step-num">STEP 02</span><strong>Map the NAV feed</strong><p>Read the official feed map for that contract and retain its feed address.</p></div>
+      <div class="step"><span class="step-num">STEP 03</span><strong>Read Base onchain</strong><p>Verify chain ID 8453, then call <span class="code">decimals()</span> and <span class="code">latestRoundData()</span> with <span class="code">eth_call</span> at the recorded block number.</p></div>
+    </div>
+    <div class="method"><strong>Interpretation boundary</strong><p>“Recent” only describes the feed timestamp's age at capture. The feed can retain its last value outside US equity hours or during corporate actions. This snapshot does not detect market hours, feed pauses, token availability, or price suitability. The read-only probe recorded no error.</p></div>
+  </section>
+  <section class="section" aria-labelledby="files-title">
+    <p class="eyebrow">Inspect the evidence</p><h2 id="files-title">Source and saved data</h2>
+    <p class="muted">Open the raw capture or the source archive to review this exact observation and its read-only probe.</p>
+    <nav class="resources" aria-label="Evidence and documentation"><a href="./demo.mp4">Watch the walkthrough</a><a href="./capture.json">Download capture JSON</a><a href="./source.zip">Download source ZIP</a><a href="https://docs.base.org/sdks/tokenized-stocks/overview.md">Official API overview</a><a href="https://docs.base.org/build-on-base/integrate-defi/list-tokenized-stocks.md">Official integration guide</a></nav>
+  </section>
+</main>
+<footer class="site"><div class="shell foot-inner"><span>Base Stock Signal Lens · bounded research concept</span><span>Read-only snapshot · no wallet or order flow</span></div></footer>
+</body>
+</html>
