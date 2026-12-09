@@ -1,0 +1,35 @@
+{
+  "asset": "NVDAc",
+  "observed_at_utc": "2026-12-09T01:30:11.804117+00:00",
+  "status": "recent_reference",
+  "source_urls": {
+    "documentation": [
+      "https://docs.base.org/sdks/tokenized-stocks/overview.md",
+      "https://docs.base.org/build-on-base/integrate-defi/list-tokenized-stocks.md"
+    ],
+    "token_list": "https://api.coinbase.com/v1/tokenized-stocks?page_size=500",
+    "feed_map": "https://api.coinbase.com/v1/tokenized-stocks/nav-feeds",
+    "base_rpc": "https://mainnet.base.org"
+  },
+  "limits": "NAV is a Chainlink total-return reference, not a bid, ask, execution price, or trading signal. Off-hours and corporate-action pauses can hold the last value.",
+  "token": {
+    "contract_address": "0xb20000000000000000000078ee7ce2fE4908108C",
+    "symbol": "NVDAc",
+    "name": "NVIDIA Corporation",
+    "total_supply": "99389.63502833",
+    "multiplier": "1.0005379395763694",
+    "nav_price": "130.09494559",
+    "nav_price_updated_at": "2026-12-08T23:26:47Z"
+  },
+  "feed_address": "0x04689a41629776563E6822F76f2e57D148d28513",
+  "onchain": {
+    "chain_id": "0x2105",
+    "block_number": 67947178,
+    "block_hash": "0x7249abc0d40b42e94e7050406839c2c75659263a1e4bcabb206ae4164def24e5",
+    "feed_decimals": 8,
+    "round_id": "36893488147419105559",
+    "nav_reference": "130.09494559",
+    "updated_at_utc": "2026-12-08T23:26:47+00:00",
+    "age_seconds": 7404
+  }
+}
